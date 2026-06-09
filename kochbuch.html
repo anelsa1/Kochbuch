@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kochbuch</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            h1 {text-align: center;}
+        </style>
+    </head>
+    <body>
+        <header>
+            <button id="menu-button" onclick="toggleMenu()">
+                <svg 
+                    width="20" 
+                    height="20" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="white" 
+                    stroke-width="2" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <picture>
+                <source media="(max-width: 500px)" srcset="bilder/Kopfzeile_mobile1.png">
+                <source media="(max-width: 1080px)" srcset="bilder/Kopfzeile_mobile2.png">
+                <img id="header-logo" src="bilder/Kopfzeile_v1.png" alt="">
+            </picture>
+            <h1 id="headline"><a href="" onclick="zeigeStartseite()">Anja's Kochbuch</a></h1>
+            <picture>
+                <source media="(max-width: 1080px)" srcset="bilder/Kopfzeile_mobile2.png">
+                <img id="header-logo" src="bilder/Kopfzeile_v1.png" alt="">
+            </picture>
+            <button id="menu-button-hidden">
+                <svg 
+                    width="20" 
+                    height="20" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="white" 
+                    stroke-width="2" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </header>
+        <aside id="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="zeigeStartseite()">Startseite</a></li>
+                    <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Vorspeisen</button>
+                        <ul>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Suppen</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Pfannkuchensuppe')">Pfannkuchen-Suppe</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Maronisuppe')">Maronisuppe</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Zwiebelsuppe')">Zwiebelsuppe</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Hauptspeisen</button>
+                        <ul>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Fleisch</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Huehnersuppe')">Hühnersuppe</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('vietnamesische_Sommerrollen')">Vietnamesische Sommerrollen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Chicken_Tikka_Masala')">Chicken Tikka Masala</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Paella')">Paella</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Lammbraten_Oliven')">Lammbraten mit Oliven</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Fleischpflanzerl_Feta')">Fleischpflanzerl mit Feta</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Lasagne_Bolognese')">Lasagne Bolognese</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Nudeln_Huehnchen_Senfsosse')">Nudeln mit Hühnchen in Senfsoße</a></li>
+                                </ul>
+                            </li>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Fisch</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Lachs_Mangosalsa')">Lachs mit Mangosalsa</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('vietnamesische_Sommerrollen')">Vietnamesische Sommerrollen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Onigiri')">Onigiri</a></li>
+                                </ul>
+                            </li>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Vegetarisch</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Kartoffelsuppe')">Kartoffelsuppe</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Semmelknoedel')">Semmelknödel</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('vietnamesische_Sommerrollen')">Vietnamesische Sommerrollen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Chilli_vegetarisch')">vegetarisches Chili</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Flammkuchen_Nuesse_Birne')">Flammkuchen mit Nüssen und Birne</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Tortellini_Suppe')">Tortellini Suppe</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Ofenkartoffelwedges_Mango_Tomaten_Salsa')">Ofenkartoffelwedges mit Mango-Tomaten-Salsa</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Spaetzle_Kaese_Pilze')">Käsespätzle mit Pilzen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Lasagne_vegetarisch')">Gemüselasagne</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Bulgursalat')">Bulgursalat</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Beilagen</button>
+                        <ul>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Fleisch</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Kartoffelsalat')">Kartoffelsalat</a></li>
+                                </ul>
+                            </li>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Vegetarisch</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Kartoffelsalat')">Kartoffelsalat</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Semmelknoedel')">Semmelknödel</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Sushireis')">Sushireis</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Spaetzle')">Spätzle</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Bulgursalat')">Bulgursalat</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('7_Layer_Dip')">7 Layer Dip</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Nachspeisen</button>
+                        <ul>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Gebackenes</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Vanillekipferl')">Vanillekipferl</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Kaiserschmarrn')">Kaiserschmarrn</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Lemontarte')">Lemontarte</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Kaesekuchen')">Käsekuchen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Pfannkuchen')">Pfannkuchen</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('French_Toast')">French Toast</a></li>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Ichigo_Daifuku_Mochi')">Ichigo Daifuku Mochi</a></li>
+                                </ul>
+                            </li>
+                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Mousse und Cremes</button>
+                                <ul>
+                                    <li class="menue-eintrag"><a href="#" onclick="zeigeRezept('Mousse_au_Chocolat')">Mousse au Chocolat</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main id="hauptbereich">
+            <div id="startseite">
+                <div class="container-start">
+                    <img id="titelbild" src="bilder/Titelbild_v2.png" alt="">
+                    <div class="generator-box">
+                        <h2>Rezept Generator</h2>
+                        <div class="container-filter">
+                            <div id="filter-bereich-kat">
+                                <h3>Kategorie</h3>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-kategorie="vorspeise"><span class="slider"></span></label>
+                                    <span>Vorspeise</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-kategorie="hauptspeise"><span class="slider"></span></label>
+                                    <span>Hauptspeise</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-kategorie="beilage"><span class="slider"></span></label>
+                                    <span>Beilage</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-kategorie="nachspeise"><span class="slider"></span></label>
+                                    <span>Nachspeise</span>
+                                </div>
+                            </div>
+                            <div id="filter-bereich-tag">
+                                <h3>Filteroptionen</h3>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-tag="fleisch"><span class="slider"></span></label>
+                                    <span>Fleisch</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-tag="fisch"><span class="slider"></span></label>
+                                    <span>Fisch</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-tag="vegetarisch"><span class="slider"></span></label>
+                                    <span>Vegetarisch</span>
+                                </div>
+                                <div class="toggleFilters">
+                                    <label class="toggleFilter-btn"><input type="checkbox" data-tag="nudeln"><span class="slider"></span></label>
+                                    <span>Nudeln</span>
+                                </div>
+                            </div>
+                            <div id="filter-bereich-dauer">
+                                <h3>Max. Dauer</h3>
+                                <div class="dauer-filter">
+                                    <input type="range" id="dauer-slider" min="10" max="200" step="5">
+                                    <span id="dauer-anzeige">120 min</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="rezeptGenerator()">GO</button>
+                    </div>
+                </div>
+            </div>
+            <div id="rezept-anzeige"></div>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
