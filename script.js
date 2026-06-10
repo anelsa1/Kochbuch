@@ -10,10 +10,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 window.addEventListener('popstate', function(event) {
+  console.log('popstate:', event.state);
+  console.log('ist null?', event.state === null);
+  console.log('ist leer?', JSON.stringify(event.state));
+ 
   if (event.state && event.state.rezept) {
-    zeigeRezept(event.state.rezept);
-  } else {
-    zeigeStartseite();
+    zeigeRezept(event.state.rezept, false);
+  } else if (event.state !== null || event.state === 'start') {
+    zeigeStartseite(false);
   }
 });
 
@@ -59,11 +63,15 @@ async function toggleDropdown(button) {
   button.classList.toggle('active');
 }
 
-async function zeigeStartseite() {
+async function zeigeStartseite(pushState = true) {
+  console.log('zeigeStartseite aufgerufen');
+  console.trace();
   document.getElementById('startseite').style.display = 'block';
   document.getElementById('rezept-anzeige').innerHTML = '';
-  // URL zurücksetzen 
-  history.pushState({}, '', '/');
+  if (pushState) {
+    // URL zurücksetzen 
+    history.pushState({seite: 'start'}, '', '/');
+  }
 }
 
 const aktiveFilter = new Set();
@@ -137,9 +145,21 @@ function splitFrontmatter(text) {
   return {data, content};
 }
 
-async function zeigeRezept(rezeptDatei) {
-  document.getElementById('startseite').style.display = 'none';
-  history.pushState({rezept: rezeptDatei}, '', `/${rezeptDatei}`);
+async function zeigeRezept(rezeptDatei, pushState = true) {
+  console.log('zeigeRezept aufgerufen mit:', rezeptDatei);
+  console.trace();
+
+  const startseite = document.getElementById('startseite');
+  console.log('display vorher:', startseite.style.display);
+  startseite.style.display = 'none';
+  console.log('display nachher:', startseite.style.display);
+
+  const rezeptAnzeige = document.getElementById('rezept-anzeige');
+  rezeptAnzeige.innerHTML = '';
+  
+  if(pushState){
+    history.pushState({rezept: rezeptDatei}, '', `/${rezeptDatei}`);
+  }
   try {
     // 1. Lade die Markdown-Datei
     const response = await fetch(`rezepte/${rezeptDatei}.md`);

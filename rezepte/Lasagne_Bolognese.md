@@ -6,7 +6,7 @@
 "schwierigkeit": "mittel"}
 ---
 
-## Lasange Bolognese
+## Lasagne Bolognese
 ### Zutaten
 | **Menge**     |   |   | **Zutaten**                            |
 |:--------------|---|---|:---------------------------------------|
