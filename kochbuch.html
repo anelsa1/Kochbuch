@@ -149,7 +149,7 @@
         <main id="hauptbereich">
             <div id="startseite">
                 <div class="container-start">
-                    <img id="titelbild" src="bilder/Titelbild_v2.png" alt="">
+                    <img id="titelbild" src="bilder/Titelbild_v2.jpeg" alt="">
                     <div class="generator-box">
                         <h2>Rezept Generator</h2>
                         <div class="container-filter">
@@ -191,15 +191,19 @@
                                     <span>Nudeln</span>
                                 </div>
                             </div>
-                            <div id="filter-bereich-dauer">
-                                <h3>Max. Dauer</h3>
-                                <div class="dauer-filter">
-                                    <input type="range" id="dauer-slider" min="10" max="200" step="5">
-                                    <span id="dauer-anzeige">120 min</span>
+                            <div id="filter-bereich-dauer-btn">
+                                <div id="filter-bereich-dauer">
+                                    <h3>Max. Dauer</h3>
+                                    <div class="dauer-filter">
+                                        <input type="range" id="dauer-slider" min="10" max="200" step="5">
+                                        <span id="dauer-anzeige">120 min</span>
+                                    </div>
                                 </div>
+                                <button id="generator-btn" onclick="rezeptGenerator()">
+                                        <img id="btn-bild" src="bilder/Tomate_ganz.png" alt="">
+                                </button>
                             </div>
                         </div>
-                        <button onclick="rezeptGenerator()">GO</button>
                     </div>
                 </div>
             </div>

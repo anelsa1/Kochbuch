@@ -101,6 +101,11 @@ document.querySelectorAll('input[data-kategorie]').forEach(checkbox => {
 });
 
 async function rezeptGenerator(){
+  // Button Bilder Steuerung
+  const btn = document.getElementById('btn-bild');
+  btn.src = 'bilder/Tomate_zerplatzt.png';
+  await new Promise(resolve => setTimeout(resolve, 800)); // 800ms warten
+  setTimeout(()=> btn.src = 'bilder/Tomate_ganz.png', 500);
   // Alle Rezeptnamen laden
   const alleRezepte = await fetch('rezepte/index.json').then(r => r.json());
   // Alle Rezepte laden und Tags einlesen

@@ -246,6 +246,28 @@ p {
   min-width: 55px;
 }
 
+#generator-btn img {
+  width: 100%;        /* relativ zur Elternbreite */
+  max-width: 140px;  /* aber nie größer als 150px */
+  height: auto;      /* Seitenverhältnis beibehalten */
+  display: block;
+}
+
+#generator-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+#filter-bereich-dauer-btn {
+    display: flex;
+    flex-direction: column;  /* Standard: Button unter Schieberegler */
+    align-items: left;
+    justify-content: center;
+    gap: 2px;
+}
+
 @media (max-width: 768px) {
   #headline {
   color: #F2E8D0;
@@ -282,6 +304,10 @@ p {
   body.menu-open::before {
     opacity: 1;
     pointer-events: auto;
+  }
+
+  #generator-btn img {
+    width: 100px;  /* Kleiner auf Mobilgeräten */
   }
 }
 
