@@ -8,6 +8,7 @@
         <style>
             h1 {text-align: center;}
         </style>
+        <link rel="icon" href="bilder/favicon.png">
     </head>
     <body>
         <header>
@@ -27,14 +28,14 @@
                 </svg>
             </button>
             <picture>
-                <source media="(max-width: 500px)" srcset="bilder/Kopfzeile_mobile1.png">
-                <source media="(max-width: 1080px)" srcset="bilder/Kopfzeile_mobile2.png">
-                <img id="header-logo" src="bilder/Kopfzeile_v1.png" alt="">
+                <source media="(max-width: 500px)" srcset="bilder/Kopfzeile_mobile1_klein.png">
+                <source media="(max-width: 1110px)" srcset="bilder/Kopfzeile_mobile2_klein.png">
+                <img id="header-logo" src="bilder/Kopfzeile_v1_klein.png" alt="">
             </picture>
             <h1 id="headline"><a href="" onclick="zeigeStartseite()">Anja's Kochbuch</a></h1>
             <picture>
-                <source media="(max-width: 1080px)" srcset="bilder/Kopfzeile_mobile2.png">
-                <img id="header-logo" src="bilder/Kopfzeile_v1.png" alt="">
+                <source media="(max-width: 1110px)" srcset="bilder/Kopfzeile_mobile2_klein.png">
+                <img id="header-logo" src="bilder/Kopfzeile_v1_klein.png" alt="">
             </picture>
             <button id="menu-button-hidden">
                 <svg 
@@ -58,20 +59,20 @@
                     <li><a href="javascript:void(0)" onclick="zeigeStartseite()">Startseite</a></li>
                     <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Vorspeisen</button>
                         <ul>
-                            <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Suppen</button>
-                                <ul>
-                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Pfannkuchensuppe')">Pfannkuchen-Suppe</a></li>
-                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Maronisuppe')">Maronisuppe</a></li>
-                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Zwiebelsuppe')">Zwiebelsuppe</a></li>
-                                </ul>
-                            </li>
+                        </ul>
+                    </li>
+                    <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Suppen</button>
+                        <ul>
+                            <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Pfannkuchensuppe')">Pfannkuchen-Suppe</a></li>
+                            <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Maronisuppe')">Maronisuppe</a></li>
+                            <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Zwiebelsuppe')">Zwiebelsuppe</a></li>
+                            <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Huehnersuppe')">Hühnersuppe</a></li>
                         </ul>
                     </li>
                     <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Hauptspeisen</button>
                         <ul>
                             <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Fleisch</button>
                                 <ul>
-                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Huehnersuppe')">Hühnersuppe</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('vietnamesische_Sommerrollen')">Vietnamesische Sommerrollen</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Chicken_Tikka_Masala')">Chicken Tikka Masala</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Paella')">Paella</a></li>
@@ -79,6 +80,7 @@
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Fleischpflanzerl_Feta')">Fleischpflanzerl mit Feta</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Lasagne_Bolognese')">Lasagne Bolognese</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Nudeln_Huehnchen_Senfsosse')">Nudeln mit Hühnchen in Senfsoße</a></li>
+                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Schupfnudeln_Sauerkraut_Speck')">Schupfnudeln mit Sauerkraut und Speck</a></li>
                                 </ul>
                             </li>
                             <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Fisch</button>
@@ -134,6 +136,7 @@
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Pfannkuchen')">Pfannkuchen</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('French_Toast')">French Toast</a></li>
                                     <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Ichigo_Daifuku_Mochi')">Ichigo Daifuku Mochi</a></li>
+                                    <li class="menue-eintrag"><a href="javascript:void(0)" onclick="zeigeRezept('Mandelkuchen')">Mandelkuchen</a></li>
                                 </ul>
                             </li>
                             <li><button class="dropdown-menu-button" onclick="toggleDropdown(this)">Mousse und Cremes</button>
@@ -200,7 +203,7 @@
                                     </div>
                                 </div>
                                 <button id="generator-btn" onclick="rezeptGenerator()">
-                                        <img id="btn-bild" src="bilder/Tomate_ganz.png" alt="">
+                                        <img id="btn-bild" src="bilder/Tomate_ganz_klein.png" alt="">
                                 </button>
                             </div>
                         </div>

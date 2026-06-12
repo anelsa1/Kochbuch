@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
+// Bild vorladen
+const vorgeladenes_Bild_GO_Button = new Image();
+vorgeladenes_Bild_GO_Button.src = 'bilder/Tomate_zerplatzt_klein.png';
 
 window.addEventListener('popstate', function(event) {
   console.log('popstate:', event.state);
@@ -22,19 +25,23 @@ window.addEventListener('popstate', function(event) {
 });
 
 
-const slider = document.getElementById('dauer-slider');
+const dauer_slider = document.getElementById('dauer-slider');
 const dauerAnzeige = document.getElementById('dauer-anzeige');
 
-function aktualisiereSlider() {
-  const min = slider.min;
-  const max = slider.max;
-  const val = slider.value;
+function aktualisiereDauerSlider() {
+  const min = dauer_slider.min;
+  const max = dauer_slider.max;
+  const val = dauer_slider.value;
   const prozent = ((val - min) / (max - min)) * 100;
   dauerAnzeige.textContent = `${val} min`;
+
+  // Hintergrund dynamisch setzen
+  dauer_slider.style.background = `linear-gradient(to right, #8d97a1 ${prozent}%, #ffffff ${prozent}%)`;
+
 }
 
-slider.addEventListener('input', aktualisiereSlider);
-aktualisiereSlider(); // einmal beim Laden aufrufen damit der Startzustand stimmt
+dauer_slider.addEventListener('input', aktualisiereDauerSlider);
+aktualisiereDauerSlider(); // einmal beim Laden aufrufen damit der Startzustand stimmt
 
 async function toggleMenu(params) {
   const sidebar = document.getElementById('sidebar');
@@ -103,9 +110,10 @@ document.querySelectorAll('input[data-kategorie]').forEach(checkbox => {
 async function rezeptGenerator(){
   // Button Bilder Steuerung
   const btn = document.getElementById('btn-bild');
-  btn.src = 'bilder/Tomate_zerplatzt.png';
+  btn.src = 'bilder/Tomate_zerplatzt_klein.png';
   await new Promise(resolve => setTimeout(resolve, 800)); // 800ms warten
-  setTimeout(()=> btn.src = 'bilder/Tomate_ganz.png', 500);
+  setTimeout(()=> btn.src = 'bilder/Tomate_ganz_klein.png', 500);
+
   // Alle Rezeptnamen laden
   const alleRezepte = await fetch('rezepte/index.json').then(r => r.json());
   // Alle Rezepte laden und Tags einlesen
@@ -119,7 +127,7 @@ async function rezeptGenerator(){
   // Tags Filtern
   const gewaehlteTags = [...aktiveFilter];
   const gewaehlteKategorie = [...aktiveKategorie];
-  const maxDauer = Number(slider.value);
+  const maxDauer = Number(dauer_slider.value);
   const gefiltert = rezepteMitTags.filter(rezept => {
     //const kategoriePassend = gewaehlteKategorie.some(kat => rezept.meta.kategorie.includes(kat));
     const kategoriePassend = gewaehlteKategorie.length === 0 ||

@@ -1,6 +1,6 @@
 ---
 {"title": "Nudeln_Huehnchen_Senfsosse",
-"tags": ["fleisch"],
+"tags": ["fleisch", "nudeln"],
 "kategorie": ["hauptspeise"],
 "dauer": 70,
 "schwierigkeit": "mittel"}

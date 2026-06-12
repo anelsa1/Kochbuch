@@ -24,7 +24,7 @@ header {
 
 #headline {
   color: #F2E8D0;
-  font-size: 30px;
+  font-size: 28px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -50,6 +50,7 @@ body {
   padding: 0;
   color: #2C3E50;
   background-color: #F2E8D0;
+  font-family: Georgia, serif; /* klassisch, gut lesbar */
 }
 
 h1 {
@@ -81,12 +82,14 @@ p {
   overflow-y: auto;  /* Scrollbar wenn Inhalt zu lang */
   margin-top: 30px;
   z-index: 999; 
+  font-size: 20px;
 }
 
 /* Links in der Navigation */
 #sidebar a {
   color: #F2E8D0;
   text-decoration: none;
+  font-size: 16px;
 }
 
 /*#sidebar nav > ul > li + ul */
@@ -101,6 +104,8 @@ p {
   border: none;
   padding: 5px 5px 5px 15px; /* Platz links für den Pfeil */
   position: relative; /* Wichtig für die Positionierung des Pfeils */
+  font-size: 16px;  
+  font-family: Georgia, serif; /* klassisch, gut lesbar */
 }
 
 .dropdown-menu-button::before {
@@ -138,7 +143,7 @@ p {
 }
 
 #startseite {
-  display: block;
+  display: none;
 }
 
 #titelbild {
@@ -202,7 +207,7 @@ p {
 .slider {
   position: absolute;
   inset: 0;
-  background: #7aaada;
+  background: #8d97a1;
   border-radius: 26px;
   transition: background 0.2s;
 }
@@ -241,8 +246,39 @@ p {
   padding: 6px 0;
 }
 
+/* Die Schiene (Track) */
+#dauer-slider {
+  -webkit-appearance: none; /* wichtig! sonst ignoriert der Browser alles */
+  appearance: none;
+  height: 6px;
+  background: #ffffff; /* Farbe der Schiene */
+  border-radius: 4px;
+  border: 1px solid #2C3E50;
+  outline: none;
+}
+
+/* Der Griff (Thumb) - Chrome/Safari */
+#dauer-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #2C3E50;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Der Griff (Thumb) - Firefox */
+#dauer-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #2C3E50;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
 #dauer-anzeige {
-  color:  #2C3E50;;
+  color:  #2C3E50;
   min-width: 55px;
 }
 
@@ -258,6 +294,7 @@ p {
   border: none;
   padding: 0;
   cursor: pointer;
+  max-width: 140px;
 }
 
 #filter-bereich-dauer-btn {
@@ -308,6 +345,10 @@ p {
 
   #generator-btn img {
     width: 100px;  /* Kleiner auf Mobilgeräten */
+  }
+
+  #generator-btn {
+    width: 100px;
   }
 }
 
