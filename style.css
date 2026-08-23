@@ -364,6 +364,34 @@ p {
   color: #2C3E50;
 }
 
+.ansicht-auswahl {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ansicht-btn {
+  background-color: transparent;
+  border: 1px solid #C84B3C;
+  color: #C84B3C;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ansicht-btn:hover {
+  background-color: #CB5648;
+  color: #F2E8D0;
+  border-color: #CB5648;
+}
+
+.ansicht-btn.active {
+  background-color: #C84B3C;
+  color: #F2E8D0;
+}
+
 @media (max-width: 768px) {
   #headline {
   color: #F2E8D0;

@@ -1,7 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
   const pfad = window.location.pathname.replace('/', '').trim();
   const keinRezept = pfad === '' || pfad.endsWith('.html');
-  if (pfad && !keinRezept) {
+  if (pfad === 'einkaufsliste') {
+    zeigeEinkaufsliste();
+  } else if (pfad && !keinRezept) {
     zeigeRezept(pfad);
   } else {
     zeigeStartseite();
@@ -19,6 +21,8 @@ window.addEventListener('popstate', function(event) {
  
   if (event.state && event.state.rezept) {
     zeigeRezept(event.state.rezept, false);
+  } else if (event.state && event.state.seite === 'einkaufsliste') {
+    zeigeEinkaufsliste(false);
   } else if (event.state !== null || event.state === 'start') {
     zeigeStartseite(false);
   }
@@ -294,4 +298,106 @@ function ersetzeZutatenTabelleMitSkalierung(article, zutaten) {
       });
     });
   });
+}
+
+const EINKAUFSLISTE_KEY = 'einkaufsliste';
+let einkaufslisteAnsicht = 'rezept'; // Standard: nach Rezept sortiert
+
+function ladeEinkaufsliste() {
+  try {
+    return JSON.parse(localStorage.getItem(EINKAUFSLISTE_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function speichereEinkaufsliste(liste) {
+  localStorage.setItem(EINKAUFSLISTE_KEY, JSON.stringify(liste));
+}
+
+async function zeigeEinkaufsliste(pushState = true) {
+  document.getElementById('startseite').style.display = 'none';
+  if (pushState) {
+    history.pushState({ seite: 'einkaufsliste' }, '', '/einkaufsliste');
+  }
+  renderEinkaufsliste();
+
+  const sidebar = document.getElementById('sidebar');
+  if (sidebar.classList.contains('open')) {
+    toggleMenu();
+  }
+}
+
+function renderEinkaufsliste() {
+  const liste = ladeEinkaufsliste();
+  const container = document.getElementById('rezept-anzeige');
+
+  const auswahlHtml = `
+    <div class="ansicht-auswahl">
+      <button class="ansicht-btn ${einkaufslisteAnsicht === 'rezept' ? 'active' : ''}" data-ansicht="rezept">Nach Rezept</button>
+      <button class="ansicht-btn ${einkaufslisteAnsicht === 'zutat' ? 'active' : ''}" data-ansicht="zutat">Nach Zutat</button>
+    </div>`;
+
+  const inhaltHtml = liste.length === 0
+    ? '<p>Deine Einkaufsliste ist leer.</p>'
+    : (einkaufslisteAnsicht === 'rezept' ? renderNachRezept(liste) : renderNachZutat(liste));
+
+  container.innerHTML = `
+    <article class="rezept-karte einkaufsliste-karte">
+      <h2>Einkaufsliste</h2>
+      ${auswahlHtml}
+      ${inhaltHtml}
+    </article>`;
+
+  document.querySelectorAll('.ansicht-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      einkaufslisteAnsicht = btn.dataset.ansicht;
+      renderEinkaufsliste();
+    });
+  });
+}
+
+function renderNachRezept(liste) {
+  const gruppen = new Map();
+  liste.forEach(eintrag => {
+    if (!gruppen.has(eintrag.rezept)) gruppen.set(eintrag.rezept, []);
+    gruppen.get(eintrag.rezept).push(eintrag);
+  });
+
+  let html = '';
+  gruppen.forEach((eintraege, rezeptName) => {
+    html += `<h3>${rezeptName.replace(/_/g, ' ')}</h3><ul class="zutaten-liste">`;
+    eintraege.forEach(eintrag => {
+      html += `
+        <li class="zutaten-eintrag">
+          <span class="zutaten-menge">${eintrag.menge}</span>
+          <span class="zutaten-name">${eintrag.zutat}</span>
+        </li>`;
+    });
+    html += `</ul>`;
+  });
+  return html;
+}
+
+function renderNachZutat(liste) {
+  const gruppen = new Map();
+  liste.forEach(eintrag => {
+    const key = eintrag.zutat.trim().toLowerCase();
+    if (!gruppen.has(key)) gruppen.set(key, { name: eintrag.zutat, eintraege: [] });
+    gruppen.get(key).eintraege.push(eintrag);
+  });
+
+  let html = '';
+  gruppen.forEach(gruppe => {
+    html += `<h3>${gruppe.name}</h3><ul class="zutaten-liste">`;
+    gruppe.eintraege.forEach(eintrag => {
+      html += `
+        <li class="zutaten-eintrag">
+          <span class="zutaten-menge">${eintrag.menge}</span>
+          <span class="zutaten-name">${eintrag.zutat} <em>(${eintrag.rezept.replace(/_/g, ' ')})</em></span>
+        </li>`;
+    });
+    html += `</ul>`;
+  });
+  return html;
 }
