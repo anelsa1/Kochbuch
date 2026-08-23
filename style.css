@@ -305,6 +305,65 @@ p {
     gap: 2px;
 }
 
+.portionen-auswahl {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.faktor-btn {
+  background-color: transparent;
+  border: 1px solid #C84B3C;
+  color: #C84B3C;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.faktor-btn:hover {
+  background-color: #CB5648;
+  color: #F2E8D0;
+  border-color: #CB5648;
+}
+
+.faktor-btn.active {
+  background-color: #C84B3C;
+  color: #F2E8D0;
+}
+
+.zutaten-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.zutaten-abschnitt {
+  font-weight: bold;
+  color: #C84B3C;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.zutaten-eintrag {
+  display: grid;
+  grid-template-columns: 70px 1fr;  /* feste Breite für Menge-Spalte */
+  column-gap: 12px;
+  padding: 3px 0;
+}
+
+.zutaten-menge {
+  font-weight: bold;
+  color: #2C3E50;
+  text-align: right;  /* Zahlen rechtsbündig = sauberer optischer Rand */
+}
+
+.zutaten-name {
+  color: #2C3E50;
+}
+
 @media (max-width: 768px) {
   #headline {
   color: #F2E8D0;

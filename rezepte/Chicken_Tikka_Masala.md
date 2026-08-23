@@ -17,7 +17,7 @@
 | 1TL            |   |   | Garam Masala                     |
 | 1TL            |   |   | Cumin                            |
 |                |   |   | Salz                             |
-| 500gn          |   |   | Hünchen                          |
+| 500g           |   |   | Hünchen                          |
 | **Sauce**      |   |   |                                  |
 | 1EL            |   |   | Garam Masala                     |
 | 1EL            |   |   | Cumin                            |

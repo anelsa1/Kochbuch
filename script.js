@@ -188,6 +188,13 @@ async function zeigeRezept(rezeptDatei, pushState = true) {
     
     // 3. Zeige es im Hauptbereich an
     document.getElementById('rezept-anzeige').innerHTML = rezeptMitKlasse;
+
+    // 4. Zutaten-Tabelle skalierbar machen
+    const article = document.querySelector('#rezept-anzeige .rezept-karte');
+    if (article) {
+      const zutaten = parseZutatenAusTabelle(article);
+      ersetzeZutatenTabelleMitSkalierung(article, zutaten);
+    }
     
   } catch (error) {
     console.error('Fehler beim Laden:', error);
@@ -199,4 +206,92 @@ async function zeigeRezept(rezeptDatei, pushState = true) {
   if (sidebar.classList.contains('open')) {
     toggleMenu();
   }
+}
+
+// Liest die Zutaten-Tabelle (Menge | | | Zutat) aus dem gerenderten Rezept aus.
+// Zeilen ohne Zutat (z.B. "**Sauce**") werden als Abschnitts-Überschrift erkannt.
+function parseZutatenAusTabelle(article) {
+  const tabelle = article.querySelector('table');
+  if (!tabelle) return [];
+
+  const zutaten = [];
+  tabelle.querySelectorAll('tbody tr').forEach(zeile => {
+    const zellen = zeile.querySelectorAll('td');
+    if (zellen.length < 4) return;
+    const menge = zellen[0].textContent.trim();
+    const zutat = zellen[3].textContent.trim();
+    if (!zutat) {
+      if (menge) zutaten.push({ typ: 'abschnitt', text: menge });
+    } else {
+      zutaten.push({ typ: 'zutat', menge, zutat });
+    }
+  });
+  return zutaten;
+}
+
+// Skaliert eine Mengenangabe wie "3EL" oder "1/2" um den angegebenen Faktor.
+function skaliereMenge(mengeText, faktor) {
+  if (!mengeText) return mengeText; // z.B. "Salz" ohne Menge -> unverändert
+
+  const match = mengeText.match(/^(\d+)\s*\/\s*(\d+)|^(\d+(?:[.,]\d+)?)/);
+  if (!match) return mengeText; // keine erkennbare Zahl am Anfang
+
+  const zahl = match[1]
+    ? parseInt(match[1], 10) / parseInt(match[2], 10)
+    : parseFloat(match[3].replace(',', '.'));
+
+  const rest = mengeText.slice(match[0].length);
+  const skaliert = zahl * faktor;
+  const skaliertText = Number.isInteger(skaliert)
+    ? skaliert
+    : skaliert.toFixed(2).replace(/\.?0+$/, '');
+
+  return `${skaliertText}${rest}`;
+}
+
+// Ersetzt die rohe Markdown-Tabelle durch eine Liste mit Skalierungs-Buttons.
+function ersetzeZutatenTabelleMitSkalierung(article, zutaten) {
+  const tabelle = article.querySelector('table');
+  if (!tabelle || zutaten.length === 0) return;
+
+  let listeHtml = '<ul class="zutaten-liste">';
+  zutaten.forEach((eintrag, index) => {
+    if (eintrag.typ === 'abschnitt') {
+      listeHtml += `<li class="zutaten-abschnitt">${eintrag.text}</li>`;
+    } else {
+      listeHtml += `
+        <li class="zutaten-eintrag" id="zutat-${index}">
+          <span class="zutaten-menge">${eintrag.menge}</span>
+          <span class="zutaten-name">${eintrag.zutat}</span>
+        </li>`; 
+    }
+  });
+  listeHtml += '</ul>';
+
+  const box = document.createElement('div');
+  box.className = 'zutaten-box';
+  box.innerHTML = `
+    <div class="portionen-auswahl">
+      <button class="faktor-btn" data-faktor="0.5">×0.5</button>
+      <button class="faktor-btn active" data-faktor="1">×1</button>
+      <button class="faktor-btn" data-faktor="2">×2</button>
+      <button class="faktor-btn" data-faktor="3">×3</button>
+      <button class="faktor-btn" data-faktor="4">×4</button>
+    </div>
+    ${listeHtml}`;
+
+  tabelle.replaceWith(box);
+
+  box.querySelectorAll('.faktor-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const faktor = parseFloat(btn.dataset.faktor);
+      box.querySelectorAll('.faktor-btn').forEach(b => b.classList.toggle('active', b === btn));
+
+      zutaten.forEach((eintrag, index) => {
+        if (eintrag.typ !== 'zutat') return;
+        const zeile = box.querySelector(`#zutat-${index} .zutaten-menge`);
+        if (zeile) zeile.textContent = skaliereMenge(eintrag.menge, faktor);
+      });
+    });
+  });
 }

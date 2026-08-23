@@ -1,9 +1,8 @@
 Offene TODOs:
 1. Rezept Generator: Es fehlen oft noch 'Dauer' Einträge bei den Rezepten. -> beim nächsten Kochen mittracken.
 2. Zeile bei nachgekochten Rezepten einfügem: Dauer, Personenanzahl und Schwierigkeit (?)
-3. Personenzahl einstellbar -> Zutatenmengen werden angepasst.
-4. Kopier-Button für die Einkaufsliste (Kopiert alle Zutaten)
-5. Rezept-gernerator Button: die beiden Tomatenbilder sind unterschiedlich hoch. Die seite 'hüpft' etwas wenn man klickt.
+3. Kopier-Button für die Einkaufsliste (Kopiert alle Zutaten)
+4. Rezept-gernerator Button: die beiden Tomatenbilder sind unterschiedlich hoch. Die seite 'hüpft' etwas wenn man klickt.
 
 In Bearbeitung:
 
@@ -22,3 +21,4 @@ Erledigt:
 12. Rezept: Mandelkuchen hinzugefügt.
 13. Nudel Tag in den Markdown Rezept files hizugefügt.
 14. Rezept: Schupfnudeln mit Sauerkraut und Speck hinzugefügt.
+15. Zutatenmengen sind jetzt skalierbar.

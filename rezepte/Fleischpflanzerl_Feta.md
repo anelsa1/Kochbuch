@@ -8,20 +8,20 @@
 
 ## Fleischpflanzerl mit Feta
 ### Zutaten
-| **Menge** |   |   | **Zutaten**                            |
-|:----------|---|---|:---------------------------------------|
-| 100g      |   |   | Schafskäse                             |
-| 1         |   |   | Knoblauchzehe                          |
-| 400g      |   |   | Rinder-Faschiertes                     |
-| 30g       |   |   | Paniermehl                             |
-| 2         |   |   | Eier                                   |
-|           |   |   | Salz, Pfeffer                          |
-| 5EL       |   |   | Öl                                     |
-| 1         |   |   | Zwiebel                                |
-| 1 (850ml) |   |   | Dose gewürfelte/passierte Tomaten      |
-| 1TL       |   |   | Thymian                                |
-| 50g       |   |   | schwarze Oliven (entsteint)            |
-| 1EL       |   |   | Sesam                                  |
+| **Menge** |   |   | **Zutaten**                                             |
+|:----------|---|---|:--------------------------------------------------------|
+| 100g      |   |   | Schafskäse                                              |
+| 1         |   |   | Knoblauchzehe                                           |
+| 400g      |   |   | Rinder-Faschiertes                                      |
+| 30g       |   |   | Paniermehl                                              |
+| 2         |   |   | Eier                                                    |
+|           |   |   | Salz, Pfeffer                                           |
+| 5EL       |   |   | Öl                                                      |
+| 1         |   |   | Zwiebel                                                 |
+| 1         |   |   | Dose gewürfelte/passierte Tomaten  (1 Dose = 850ml)     |
+| 1TL       |   |   | Thymian                                                 |
+| 50g       |   |   | schwarze Oliven (entsteint)                             |
+| 1EL       |   |   | Sesam                                                   |
 
 ### Arbeitsschritte
 1. Schafskäse fein würfeln. Knoblauch fein hacken oder pressen. Faschiertes, Paniermehl, Eier, Schafskäse und Knoblauch verkneten und mit Salz und Pfeffer würzen. Daraus 12 Fleischpflanzerl formen.

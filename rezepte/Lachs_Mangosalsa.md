@@ -10,18 +10,18 @@
 ### Zutaten
 | **Menge** |   |   | **Zutaten**                            |
 |:----------|---|---|:---------------------------------------|
-| 4 (800g)  |   |   | Lachsfilet                             |
+| 4         |   |   | Lachsfilet (1 Filet = 200g)            |
 | 2         |   |   | reife Mangos, gewürfelt                |
 | 1         |   |   | rote Paprika, gewürfelt                |
 | 1/2       |   |   | rote Zwiebel, fein gehackt             |
 | 1 Bund    |   |   | Koriander, gehackt                     |
 | 1         |   |   | Limettensaft                           |
-| 1EL       |   |   | Honig                                  |
+| 1 EL      |   |   | Honig                                  |
 | 1 kleine  |   |   | Chilischote, entkernt und fein gehackt |
 |           |   |   | Salz, Pfeffer                          |
 |           |   |   | Olivenöl                               |
-| 1TL       |   |   | geräucherte Paprika                    |
-| 1/2TL     |   |   | Kreuzkümmel                            |
+| 1 TL      |   |   | geräucherte Paprika                    |
+| 1/2 TL    |   |   | Kreuzkümmel                            |
 
 ### Arbeitsschritte
 1. Den Ofen auf 200°C vorheizen.
