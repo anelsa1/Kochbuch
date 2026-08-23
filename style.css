@@ -311,28 +311,6 @@ p {
   margin-bottom: 14px;
 }
 
-.faktor-btn {
-  background-color: transparent;
-  border: 1px solid #C84B3C;
-  color: #C84B3C;
-  border-radius: 6px;
-  padding: 5px 12px;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.faktor-btn:hover {
-  background-color: #CB5648;
-  color: #F2E8D0;
-  border-color: #CB5648;
-}
-
-.faktor-btn.active {
-  background-color: #C84B3C;
-  color: #F2E8D0;
-}
-
 .zutaten-liste {
   list-style: none;
   padding: 0;
@@ -370,7 +348,7 @@ p {
   margin-bottom: 14px;
 }
 
-.ansicht-btn {
+.btn-outline {
   background-color: transparent;
   border: 1px solid #C84B3C;
   color: #C84B3C;
@@ -381,15 +359,41 @@ p {
   cursor: pointer;
 }
 
-.ansicht-btn:hover {
+.btn-outline:hover {
   background-color: #CB5648;
   color: #F2E8D0;
   border-color: #CB5648;
 }
 
-.ansicht-btn.active {
+.btn-outline.active {
   background-color: #C84B3C;
   color: #F2E8D0;
+}
+
+.einkaufsliste-status {
+  margin-top: 8px;
+  font-size: 14px;
+  min-height: 1em; /* verhindert Springen des Layouts wenn Text erscheint */
+}
+
+.einkaufsliste-status.erfolg {
+  color: #2C3E50;
+}
+
+.einkaufsliste-status.fehler {
+  color: #B74234;
+  font-weight: bold;
+}
+
+.rezept-gruppe-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rezept-gruppe-kopf h3 {
+  margin: 14px 0 4px 0;
 }
 
 @media (max-width: 768px) {

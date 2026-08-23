@@ -197,7 +197,7 @@ async function zeigeRezept(rezeptDatei, pushState = true) {
     const article = document.querySelector('#rezept-anzeige .rezept-karte');
     if (article) {
       const zutaten = parseZutatenAusTabelle(article);
-      ersetzeZutatenTabelleMitSkalierung(article, zutaten);
+      ersetzeZutatenTabelleMitSkalierung(article, zutaten, rezeptDatei);
     }
     
   } catch (error) {
@@ -254,9 +254,11 @@ function skaliereMenge(mengeText, faktor) {
 }
 
 // Ersetzt die rohe Markdown-Tabelle durch eine Liste mit Skalierungs-Buttons.
-function ersetzeZutatenTabelleMitSkalierung(article, zutaten) {
+function ersetzeZutatenTabelleMitSkalierung(article, zutaten, rezeptName) {
   const tabelle = article.querySelector('table');
   if (!tabelle || zutaten.length === 0) return;
+
+  let aktuellerFaktor = 1;
 
   let listeHtml = '<ul class="zutaten-liste">';
   zutaten.forEach((eintrag, index) => {
@@ -276,27 +278,34 @@ function ersetzeZutatenTabelleMitSkalierung(article, zutaten) {
   box.className = 'zutaten-box';
   box.innerHTML = `
     <div class="portionen-auswahl">
-      <button class="faktor-btn" data-faktor="0.5">×0.5</button>
-      <button class="faktor-btn active" data-faktor="1">×1</button>
-      <button class="faktor-btn" data-faktor="2">×2</button>
-      <button class="faktor-btn" data-faktor="3">×3</button>
-      <button class="faktor-btn" data-faktor="4">×4</button>
+      <button class="btn-outline faktor-btn" data-faktor="0.5">×0.5</button>
+      <button class="btn-outline faktor-btn active" data-faktor="1">×1</button>
+      <button class="btn-outline faktor-btn" data-faktor="2">×2</button>
+      <button class="btn-outline faktor-btn" data-faktor="3">×3</button>
+      <button class="btn-outline faktor-btn" data-faktor="4">×4</button>
     </div>
-    ${listeHtml}`;
+    ${listeHtml}
+    <button class="btn-outline einkaufsliste-btn">Zur Einkaufsliste hinzufügen</button>
+    <p class="einkaufsliste-status"></p>`;
 
   tabelle.replaceWith(box);
 
   box.querySelectorAll('.faktor-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const faktor = parseFloat(btn.dataset.faktor);
+      aktuellerFaktor = parseFloat(btn.dataset.faktor);
       box.querySelectorAll('.faktor-btn').forEach(b => b.classList.toggle('active', b === btn));
 
       zutaten.forEach((eintrag, index) => {
         if (eintrag.typ !== 'zutat') return;
         const zeile = box.querySelector(`#zutat-${index} .zutaten-menge`);
-        if (zeile) zeile.textContent = skaliereMenge(eintrag.menge, faktor);
+        if (zeile) zeile.textContent = skaliereMenge(eintrag.menge, aktuellerFaktor);
       });
     });
+  });
+
+  const statusEl = box.querySelector('.einkaufsliste-status');
+  box.querySelector('.einkaufsliste-btn').addEventListener('click', () => {
+    zutatenZuEinkaufslisteHinzufuegen(rezeptName, zutaten, aktuellerFaktor, statusEl);
   });
 }
 
@@ -334,8 +343,8 @@ function renderEinkaufsliste() {
 
   const auswahlHtml = `
     <div class="ansicht-auswahl">
-      <button class="ansicht-btn ${einkaufslisteAnsicht === 'rezept' ? 'active' : ''}" data-ansicht="rezept">Nach Rezept</button>
-      <button class="ansicht-btn ${einkaufslisteAnsicht === 'zutat' ? 'active' : ''}" data-ansicht="zutat">Nach Zutat</button>
+      <button class="btn-outline ansicht-btn ${einkaufslisteAnsicht === 'rezept' ? 'active' : ''}" data-ansicht="rezept">Nach Rezept</button>
+      <button class="btn-outline ansicht-btn ${einkaufslisteAnsicht === 'zutat' ? 'active' : ''}" data-ansicht="zutat">Nach Zutat</button>
     </div>`;
 
   const inhaltHtml = liste.length === 0
@@ -355,6 +364,12 @@ function renderEinkaufsliste() {
       renderEinkaufsliste();
     });
   });
+
+  document.querySelectorAll('.entfernen-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      entferneRezeptAusListe(btn.dataset.rezept);
+    });
+  });
 }
 
 function renderNachRezept(liste) {
@@ -366,7 +381,12 @@ function renderNachRezept(liste) {
 
   let html = '';
   gruppen.forEach((eintraege, rezeptName) => {
-    html += `<h3>${rezeptName.replace(/_/g, ' ')}</h3><ul class="zutaten-liste">`;
+    html += `
+      <div class="rezept-gruppe-kopf">
+        <h3>${rezeptName.replace(/_/g, ' ')}</h3>
+        <button class="btn-outline entfernen-btn" data-rezept="${rezeptName}">Rezept entfernen</button>
+      </div>
+      <ul class="zutaten-liste">`;
     eintraege.forEach(eintrag => {
       html += `
         <li class="zutaten-eintrag">
@@ -400,4 +420,35 @@ function renderNachZutat(liste) {
     html += `</ul>`;
   });
   return html;
+}
+
+function zutatenZuEinkaufslisteHinzufuegen(rezeptName, zutaten, faktor, statusEl) {
+  const liste = ladeEinkaufsliste();
+  const bereitsVorhanden = liste.some(e => e.rezept === rezeptName);
+
+  if (bereitsVorhanden) {
+    statusEl.textContent = 'Dieses Rezept ist bereits auf der Einkaufsliste.';
+    statusEl.className = 'einkaufsliste-status fehler';
+    return;
+  }
+
+  zutaten.forEach(eintrag => {
+    if (eintrag.typ !== 'zutat') return;
+    liste.push({
+      zutat: eintrag.zutat,
+      menge: skaliereMenge(eintrag.menge, faktor),
+      rezept: rezeptName,
+      gekauft: false
+    });
+  });
+
+  speichereEinkaufsliste(liste);
+  statusEl.textContent = 'Zutaten wurden zur Einkaufsliste hinzugefügt.';
+  statusEl.className = 'einkaufsliste-status erfolg';
+}
+
+function entferneRezeptAusListe(rezeptName) {
+  const liste = ladeEinkaufsliste().filter(e => e.rezept !== rezeptName);
+  speichereEinkaufsliste(liste);
+  renderEinkaufsliste();
 }
