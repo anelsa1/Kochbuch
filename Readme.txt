@@ -3,6 +3,7 @@ Offene TODOs:
 2. Zeile bei nachgekochten Rezepten einfügem: Dauer, Personenanzahl und Schwierigkeit (?)
 3. Personenzahl einstellbar -> Zutatenmengen werden angepasst.
 4. Kopier-Button für die Einkaufsliste (Kopiert alle Zutaten)
+5. Rezept-gernerator Button: die beiden Tomatenbilder sind unterschiedlich hoch. Die seite 'hüpft' etwas wenn man klickt.
 
 In Bearbeitung:
 

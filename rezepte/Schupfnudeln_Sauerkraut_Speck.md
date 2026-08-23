@@ -7,6 +7,8 @@
 ---
 
 ## Schupfnudeln mit Sauerkraut und Speck
+Menge: 3,5 Portionen, Dauer: 20 min, Schwierigkeit: einfach
+
 ### Zutaten
 | **Menge** |   |   | **Zutaten**                      |
 |:----------|---|---|:---------------------------------|

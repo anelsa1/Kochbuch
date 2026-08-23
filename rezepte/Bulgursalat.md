@@ -7,15 +7,16 @@
 ---
 
 ## Bulgursalat
+Menge: 3 Portionen, Dauer: 20 min, Schwierigkeit: einfach
+
 ### Zutaten
 | **Menge**      |   |   | **Zutaten**                      |
 |:---------------|---|---|:---------------------------------|
 | 250g           |   |   | Bulgur (ungekocht)               |
 | 450ml          |   |   | Wasser                           |
-| 3              |   |   | Frühlingszwiebeln                |
+| 3-4            |   |   | Frühlingszwiebeln                |
 | 2              |   |   | Tomaten                          |
 | 2              |   |   | Paprika                          |
-| 1              |   |   | Zwiebel                          |
 |                |   |   | Petersilie                       |
 | **Dressing**   |   |   |                                  |
 | 6EL            |   |   | Olivenöl                         |
@@ -25,7 +26,7 @@
 |                |   |   | Salz, Pfeffer                    |
 
 ### Arbeitsschritte
-1. Wasser in einem Topf aufkochen und dann auf niedrigste Stufe herunterdrehen und Bulgur für 10 kochen.
-2. Die 2 Paprika waschen und fein würfeln, Tomaten waschen und würfeln, die 3 Frühlingszwiebeln in feine Ringe schneiden sowie die Zwiebel fein würfeln und die Petersilie waschen, trocknen und fein hacken. 
+1. Wasser in einem Topf aufkochen und dann auf niedrigste Stufe herunterdrehen und Bulgur für 7min kochen.
+2. Die Paprika waschen und fein würfeln, Tomaten waschen und würfeln, die Frühlingszwiebeln in feine Ringe schneiden und die Petersilie waschen, trocknen und fein hacken. 
 3. Zutaten für das Dressing vermischen und mit Salz und Pfeffer abschmecken.
-4. Bulgur und das Dressing vermischen und das Gemüse hinzufügen.
+4. Bulgur und das Dressing vermischen und alle vorbereiteten, geschnittenen Zutaten hinzufügen.
