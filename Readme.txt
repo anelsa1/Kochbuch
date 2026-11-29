@@ -22,4 +22,4 @@ Erledigt:
 14. Rezept: Schupfnudeln mit Sauerkraut und Speck hinzugefügt.
 15. Zutatenmengen sind jetzt skalierbar.
 16. Einkaufsliste verschickbar machen (aktuell nicht mögl. da Liste im im localStorage)
-17. Einkaufsliste: Hacken hinzufügen
+17. Einkaufsliste: Haken hinzufügen
