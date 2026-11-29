@@ -18,7 +18,7 @@
 
 ### Arbeitsschritte
 1. Den Reis vorsichtig mit den Händen in kreisenden Bewegungen waschen. Das Wasser fast vollständig abgießen. Mit frischem kaltem Wasser auffüllen und erneut vorsichtig kreisend waschen.
-2. Das Waschen und Abgießen mindestens drei Mal wiederholen, bis das Wasser deutlich klarer bleibt. Danach den Reis vollständig mit Wasser bedeckt für 30 Minuten ruhen lassen.
+2. Das Waschen und Abgießen mindestens drei Mal wiederholen, bis das Wasser deutlich klarer bleibt. Danach den Reis vollständig mit Wasser bedeckt für 25 Minuten ruhen lassen.
 3. Nach der Ruhezeit das Wasser vollständig abgießen. Den Reis mit frischem Wasser im Verhältnis 1:1 aufgießen. Topf auf den Herd stellen, Deckel draufsetzen und bei mittlerer Hitze zum Kochen bringen. Sobald der Reis kocht, Hitze auf kleinste Stufe stellen und mit geschlossenem Deckel 13 Minuten köcheln lassen. Den Deckel in dieser Zeit nicht öffnen!
 4. Für den Sushi-Essig in einem kleinen Topf Reisessig, Zucker und Salz verrühren und bei kleiner Hitze erwärmen, ohne aufzukochen – der Zucker soll sich lediglich auflösen. Beiseitestellen.
 5. Wenn der Reis fertig ist, Hitze abstellen und bei geschlossenem Deckel weitere 10 Minuten quellen lassen.

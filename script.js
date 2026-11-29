@@ -1,13 +1,16 @@
 document.addEventListener('DOMContentLoaded', function() {
-  importiereEinkaufsliste(); 
-  const pfad = window.location.pathname.replace('/', '').trim();
-  const keinRezept = pfad === '' || pfad.endsWith('.html');
-  if (pfad === 'einkaufsliste') {
-    zeigeEinkaufsliste();
-  } else if (pfad && !keinRezept) {
-    zeigeRezept(pfad);
+  importiereEinkaufsliste();
+  const seite = location.hash.slice(1);   // "#Paella" -> "Paella"
+
+  if (seite === 'einkaufsliste' || seite.startsWith('liste=')) {
+    history.replaceState({ seite: 'einkaufsliste' }, '', '#einkaufsliste');
+    zeigeEinkaufsliste(false);
+  } else if (seite) {
+    history.replaceState({ rezept: seite }, '', `#${seite}`);
+    zeigeRezept(seite, false);
   } else {
-    zeigeStartseite();
+    history.replaceState({ seite: 'start' }, '', location.pathname);
+    zeigeStartseite(false);
   }
 });
 
@@ -82,7 +85,7 @@ async function zeigeStartseite(pushState = true) {
   document.getElementById('rezept-anzeige').innerHTML = '';
   if (pushState) {
     // URL zurücksetzen 
-    history.pushState({seite: 'start'}, '', '/');
+    history.pushState({seite: 'start'}, '', location.pathname);
   }
 }
 
@@ -176,7 +179,7 @@ async function zeigeRezept(rezeptDatei, pushState = true) {
   rezeptAnzeige.innerHTML = '';
   
   if(pushState){
-    history.pushState({rezept: rezeptDatei}, '', `/${rezeptDatei}`);
+     history.pushState({rezept: rezeptDatei}, '', `#${rezeptDatei}`);
   }
   try {
     // 1. Lade die Markdown-Datei
@@ -328,7 +331,7 @@ function speichereEinkaufsliste(liste) {
 async function zeigeEinkaufsliste(pushState = true) {
   document.getElementById('startseite').style.display = 'none';
   if (pushState) {
-    history.pushState({ seite: 'einkaufsliste' }, '', '/einkaufsliste');
+    history.pushState({ seite: 'einkaufsliste' }, '', '#einkaufsliste');
   }
   renderEinkaufsliste();
 
@@ -469,7 +472,7 @@ function renderEintrag(eintrag, index, zusatz = '') {
 
 async function teileEinkaufsliste() {
   const daten = ladeEinkaufsliste().map(e => [e.rezept, e.menge, e.zutat, e.gekauft ? 1 : 0]);
-  const link = `${location.origin}/einkaufsliste#liste=${encodeURIComponent(JSON.stringify(daten))}`;
+  const link = `${location.origin}${location.pathname}#liste=${encodeURIComponent(JSON.stringify(daten))}`;
 
   try {
     if (navigator.share) {
