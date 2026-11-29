@@ -1,5 +1,5 @@
 ---
-{"title": "vietnamesische_Sommerrollen",
+{"title": "Vietnamesische_Sommerrollen",
 "tags": ["vegetarisch", "fleisch", "fisch"],
 "kategorie": ["hauptspeise"],
 "dauer": 120,
