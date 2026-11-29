@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
+  importiereEinkaufsliste(); 
   const pfad = window.location.pathname.replace('/', '').trim();
   const keinRezept = pfad === '' || pfad.endsWith('.html');
   if (pfad === 'einkaufsliste') {
@@ -222,8 +223,8 @@ function parseZutatenAusTabelle(article) {
   tabelle.querySelectorAll('tbody tr').forEach(zeile => {
     const zellen = zeile.querySelectorAll('td');
     if (zellen.length < 4) return;
-    const menge = zellen[0].textContent.trim();
-    const zutat = zellen[3].textContent.trim();
+    const menge = zellen[0].textContent.trim();   // 1. Spalte
+    const zutat = zellen[3].textContent.trim();   // 4. Spalte
     if (!zutat) {
       if (menge) zutaten.push({ typ: 'abschnitt', text: menge });
     } else {
@@ -241,10 +242,10 @@ function skaliereMenge(mengeText, faktor) {
   if (!match) return mengeText; // keine erkennbare Zahl am Anfang
 
   const zahl = match[1]
-    ? parseInt(match[1], 10) / parseInt(match[2], 10)
-    : parseFloat(match[3].replace(',', '.'));
+    ? parseInt(match[1], 10) / parseInt(match[2], 10) // "1/2" -> 0.5
+    : parseFloat(match[3].replace(',', '.'));         // "1,5" -> 1.5
 
-  const rest = mengeText.slice(match[0].length);
+  const rest = mengeText.slice(match[0].length);      // Einheit, z.B. "EL"
   const skaliert = zahl * faktor;
   const skaliertText = Number.isInteger(skaliert)
     ? skaliert
@@ -356,6 +357,7 @@ function renderEinkaufsliste() {
       <h2>Einkaufsliste</h2>
       ${auswahlHtml}
       ${inhaltHtml}
+      ${liste.length ? '<button class="btn-outline teilen-btn">Liste teilen</button>' : ''}
     </article>`;
 
   document.querySelectorAll('.ansicht-btn').forEach(btn => {
@@ -370,6 +372,15 @@ function renderEinkaufsliste() {
       entferneRezeptAusListe(btn.dataset.rezept);
     });
   });
+
+  document.querySelector('.teilen-btn')?.addEventListener('click', teileEinkaufsliste);
+
+  document.querySelectorAll('.gekauft-box').forEach(box => {
+  box.addEventListener('change', () => {
+    liste[Number(box.dataset.index)].gekauft = box.checked;
+    speichereEinkaufsliste(liste);   // bleibt nach dem Neuladen erhalten
+  });
+});
 }
 
 function renderNachRezept(liste) {
@@ -388,11 +399,7 @@ function renderNachRezept(liste) {
       </div>
       <ul class="zutaten-liste">`;
     eintraege.forEach(eintrag => {
-      html += `
-        <li class="zutaten-eintrag">
-          <span class="zutaten-menge">${eintrag.menge}</span>
-          <span class="zutaten-name">${eintrag.zutat}</span>
-        </li>`;
+      html += renderEintrag(eintrag, liste.indexOf(eintrag));
     });
     html += `</ul>`;
   });
@@ -411,11 +418,7 @@ function renderNachZutat(liste) {
   gruppen.forEach(gruppe => {
     html += `<h3>${gruppe.name}</h3><ul class="zutaten-liste">`;
     gruppe.eintraege.forEach(eintrag => {
-      html += `
-        <li class="zutaten-eintrag">
-          <span class="zutaten-menge">${eintrag.menge}</span>
-          <span class="zutaten-name">${eintrag.zutat} <em>(${eintrag.rezept.replace(/_/g, ' ')})</em></span>
-        </li>`;
+      html += renderEintrag(eintrag, liste.indexOf(eintrag), `<em>(${eintrag.rezept.replace(/_/g, ' ')})</em>`);
     });
     html += `</ul>`;
   });
@@ -451,4 +454,49 @@ function entferneRezeptAusListe(rezeptName) {
   const liste = ladeEinkaufsliste().filter(e => e.rezept !== rezeptName);
   speichereEinkaufsliste(liste);
   renderEinkaufsliste();
+}
+
+function renderEintrag(eintrag, index, zusatz = '') {
+  return `
+    <li>
+      <label class="einkauf-eintrag">
+        <input type="checkbox" class="gekauft-box" data-index="${index}" ${eintrag.gekauft ? 'checked' : ''}>
+        <span class="zutaten-menge">${eintrag.menge}</span>
+        <span class="zutaten-name">${eintrag.zutat} ${zusatz}</span>
+      </label>
+    </li>`;
+}
+
+async function teileEinkaufsliste() {
+  const daten = ladeEinkaufsliste().map(e => [e.rezept, e.menge, e.zutat, e.gekauft ? 1 : 0]);
+  const link = `${location.origin}/einkaufsliste#liste=${encodeURIComponent(JSON.stringify(daten))}`;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Einkaufsliste', url: link }); // Teilen-Menü am Handy
+    } else {
+      await navigator.clipboard.writeText(link);
+      alert('Link kopiert!');
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') prompt('Link zum Kopieren:', link); // AbortError = abgebrochen
+  }
+}
+
+function importiereEinkaufsliste() {
+  if (!location.hash.startsWith('#liste=')) return;   // kein geteilter Link
+  try {
+    const daten = JSON.parse(decodeURIComponent(location.hash.slice('#liste='.length)));
+    // Zeichen entfernen, mit denen jemand HTML in deine Seite schmuggeln könnte
+    const sauber = wert => String(wert).replace(/[<>"'&]/g, '');
+    const liste = daten.map(([rezept, menge, zutat, gekauft]) => ({
+      rezept: sauber(rezept), menge: sauber(menge), zutat: sauber(zutat), gekauft: gekauft === 1
+    }));
+
+    if (ladeEinkaufsliste().length === 0 || confirm('Vorhandene Einkaufsliste ersetzen?')) {
+      speichereEinkaufsliste(liste);
+    }
+  } catch (e) {
+    alert('Der Link ist ungültig oder unvollständig.');
+  }
 }

@@ -396,6 +396,22 @@ p {
   margin: 14px 0 4px 0;
 }
 
+.einkauf-eintrag {
+  display: grid;
+  grid-template-columns: 24px 70px 1fr;  /* Haken, Menge, Zutat */
+  column-gap: 12px;
+  align-items: center;
+  padding: 6px 0;
+  cursor: pointer;                       /* ganze Zeile ist antippbar */
+}
+
+.gekauft-box {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #C84B3C;                 /* Häkchen in deinem Rot */
+}
+
 @media (max-width: 768px) {
   #headline {
   color: #F2E8D0;
